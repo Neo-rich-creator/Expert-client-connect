@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "979238745810",
+    "project_id": "mitchyconnect",
+    "storage_bucket": "mitchyconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:979238745810:android:bbc8c42720d49fde69df0b",
+        "android_client_info": {
+          "package_name": "com.example.mitchy_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYn7mJfZTQPWSlkCROoxMKB-j-Q-ZxcwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
