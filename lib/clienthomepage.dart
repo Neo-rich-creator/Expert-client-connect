@@ -5,12 +5,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'profile.dart';
-import 'chatpage.dart';
-import '../jobspage.dart';
-import '../notifications.dart';
-import '../helpdesk.dart';
-import '../expert_discovery.dart';
+
+// Import your custom pages - make sure these files exist in your project
+import 'jobspage.dart';
 import 'login.dart';
 
 void main() {
@@ -31,7 +28,9 @@ class MyApp extends StatelessWidget {
         future: _getClientData(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
           }
           return ClientHomePage(
             clientName: snapshot.data?['name'] ?? '',
@@ -103,7 +102,12 @@ class _ClientHomePageState extends State<ClientHomePage> {
         language: _selectedLanguage,
       ),
       const MessagePage(expertId: '', expertName: ''),
-      const JobsPage(),
+      JobsPage(
+        firestore: FirebaseFirestore.instance,
+        auth: FirebaseAuth.instance,
+        expertName: 'Client',
+        expertSpecialization: 'Client',
+      ),
       ClientProfilePage(profileImageUrl: _profileImageUrl ?? ''),
     ];
   }
@@ -256,7 +260,7 @@ class _ClientHomePageState extends State<ClientHomePage> {
 
   Widget _buildDrawerHeader() {
     return DrawerHeader(
-      decoration: BoxDecoration(color: Colors.redAccent),
+      decoration: const BoxDecoration(color: Colors.redAccent),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -609,7 +613,7 @@ class StaticExpertCard extends StatelessWidget {
     }
 
     try {
-      final ref = FirebaseStorage.instance.ref(cvPath);
+      final ref = FirebaseStorage.instance.ref(cvPath!);
       final url = await ref.getDownloadURL();
       
       if (await canLaunchUrl(Uri.parse(url))) {
@@ -699,8 +703,82 @@ class AnimatedServiceCard extends StatelessWidget {
           height: isCurrent ? 150 : 130,
           width: double.infinity,
           fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              height: isCurrent ? 150 : 130,
+              width: double.infinity,
+              color: Colors.grey[300],
+              child: const Icon(Icons.image, size: 50, color: Colors.grey),
+            );
+          },
         ),
       ),
+    );
+  }
+}
+
+// Placeholder classes for the imported pages - Replace these with your actual implementations
+class MessagePage extends StatelessWidget {
+  final String expertId;
+  final String expertName;
+
+  const MessagePage({super.key, required this.expertId, required this.expertName});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Chat with $expertName')),
+      body: const Center(child: Text('Messages Page')),
+    );
+  }
+}
+
+class ClientProfilePage extends StatelessWidget {
+  final String profileImageUrl;
+
+  const ClientProfilePage({super.key, required this.profileImageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Profile')),
+      body: const Center(child: Text('Profile Page')),
+    );
+  }
+}
+
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Notifications')),
+      body: const Center(child: Text('Notifications Page')),
+    );
+  }
+}
+
+class HelpDeskPage extends StatelessWidget {
+  const HelpDeskPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Help Desk')),
+      body: const Center(child: Text('Help Desk Page')),
+    );
+  }
+}
+
+class ExpertDiscoveryPage extends StatelessWidget {
+  const ExpertDiscoveryPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Expert Discovery')),
+      body: const Center(child: Text('Expert Discovery Page')),
     );
   }
 }
